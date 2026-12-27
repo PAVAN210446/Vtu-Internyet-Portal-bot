@@ -61,6 +61,7 @@ def fetch_listings(itype, mode):
 
 def format_alert(tag, item, itype, mode, extra_line=None):
     job_id = item.get("id")
+    slug = item.get("slug") or job_id
     company_obj = item.get("company") or {}
     title = item.get("title") or item.get("internship_title") or "Untitled"
     company = item.get("company_name") or company_obj.get("name") or "Unknown Company"
@@ -84,7 +85,7 @@ def format_alert(tag, item, itype, mode, extra_line=None):
         lines.append(extra_line)
     if mode in ("Hybrid", "Onsite") and address:
         lines.append(f"Location: {address}")
-    lines.append(f"Link: https://vtu.internyet.in/internships/{job_id}")
+    lines.append(f"Link: https://vtu.internyet.in/internships/{slug}")
     return "\n".join(lines)
 
 
